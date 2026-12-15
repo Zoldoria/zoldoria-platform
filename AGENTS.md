@@ -1,9 +1,11 @@
 # Repository Guidance
 
 ## Project
+
 Zoldoria Platform is the shared engineering monorepo for Zoldoria products. The first application is Zoldoria Image Tools.
 
 ## Working rules
+
 - Use TypeScript by default.
 - Use pnpm workspaces and Turborepo for the monorepo foundation.
 - Keep applications in `apps/` and reusable packages in `packages/`.
@@ -15,8 +17,8 @@ Zoldoria Platform is the shared engineering monorepo for Zoldoria products. The 
 - Consult `zoldoria-hq` for product requirements, architecture decisions, and standards.
 
 ## Shared tooling configuration
+
 - Extend TypeScript projects from `@zoldoria/config/typescript/base.json`; add only app- or package-specific compiler options in the local `tsconfig.json`.
 - Import the shared ESLint flat configuration from `@zoldoria/config/eslint` in each package's `eslint.config.js`.
 - Use the repository-root Prettier configuration and EditorConfig; avoid package-specific formatting rules unless a documented need exists.
 - Keep shared tooling changes centralized in `packages/config` and update consuming packages deliberately.
-
