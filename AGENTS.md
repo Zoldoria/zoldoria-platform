@@ -22,3 +22,11 @@ Zoldoria Platform is the shared engineering monorepo for Zoldoria products. The 
 - Import the shared ESLint flat configuration from `@zoldoria/config/eslint` in each package's `eslint.config.js`.
 - Use the repository-root Prettier configuration and EditorConfig; avoid package-specific formatting rules unless a documented need exists.
 - Keep shared tooling changes centralized in `packages/config` and update consuming packages deliberately.
+
+## Validation
+
+Run from the repository root before committing: `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, and `pnpm build`. `pnpm check` runs lint, typecheck, and tests together.
+
+- Next.js applications run `next typegen` before `tsc --noEmit`, because route types such as `LayoutProps` are generated under `.next/types` and do not exist on a clean checkout.
+- The `overrides` in `pnpm-workspace.yaml` widen the `eslint` peer range of three plugins bundled by `eslint-config-next`. They are compatible with ESLint 10 but have not declared it yet; keep the overrides narrow and remove each one once its plugin declares ESLint 10.
+- After changing dependencies, `pnpm peers check`, `pnpm audit deprecations`, and `pnpm audit` must report no issues.

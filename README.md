@@ -48,7 +48,34 @@ zoldoria-platform/
 └── turbo.json
 ```
 
-This is the intended direction, not a claim that all folders or packages already exist.
+This is the intended direction. `apps/web` and `packages/config` are in use today; the remaining
+package folders are placeholders that will be filled as the products are built.
+
+## Development
+
+The toolchain is pinned in the root `package.json`: **Node.js 26.14.0** and **pnpm 12.29.0**. pnpm
+downloads the pinned Node.js runtime on demand, so the only prerequisite is pnpm 12.29.0.
+
+```bash
+pnpm install
+```
+
+### Workspace tasks
+
+Run these from the repository root. Turborepo runs each task in every package that defines it.
+
+| Command             | Purpose                                                                            |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| `pnpm dev`          | Start the development servers (`apps/web` serves http://localhost:3000).           |
+| `pnpm build`        | Production build of every application.                                             |
+| `pnpm lint`         | ESLint across all packages, using the shared configuration from `packages/config`. |
+| `pnpm typecheck`    | TypeScript checking (`tsc --noEmit`) across all packages.                          |
+| `pnpm test`         | Run the test suites of every package that defines them.                            |
+| `pnpm check`        | `pnpm lint && pnpm typecheck && pnpm test`.                                        |
+| `pnpm format`       | Format the repository with Prettier.                                               |
+| `pnpm format:check` | Verify formatting without writing changes.                                         |
+
+To run a task in a single package, use a filter: `pnpm --filter @zoldoria/web lint`.
 
 ## First product: Zoldoria Image Tools
 
