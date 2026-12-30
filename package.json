@@ -28,10 +28,10 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "turbo": "2.11.0",
     "@zoldoria/config": "workspace:*",
     "eslint": "10.17.0",
     "prettier": "3.10.3",
+    "turbo": "2.11.0",
     "typescript": "6.0.3"
   },
   "packageManager": "pnpm@12.29.0"
