@@ -1,16 +1,13 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
+// Theme contract (HQ ADR-0004): html[data-theme="light"|"dark"], the user's choice stored under "zld-theme", and the
+// system preference when no choice is stored. The inline script runs in <head> before the first paint, so the page
+// never flashes the wrong theme; without JavaScript the page stays on the light theme that the tokens define on :root.
+const themeInitScript = `(function(){try{var t=localStorage.getItem('zld-theme');if(t!=='light'&&t!=='dark')t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()`;
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
+// Until the user makes a choice, keep following the operating system.
+const themeFollowScript = `(function(){try{if(localStorage.getItem('zld-theme'))return;var m=window.matchMedia('(prefers-color-scheme: dark)');var f=function(e){document.documentElement.setAttribute('data-theme',e.matches?'dark':'light')};if(m.addEventListener)m.addEventListener('change',f);else if(m.addListener)m.addListener(f)}catch(e){}})()`;
 
 export const metadata: Metadata = {
   title: 'Create Next App',
@@ -19,8 +16,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" data-theme="light" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <script dangerouslySetInnerHTML={{ __html: themeFollowScript }} />
+      </body>
     </html>
   );
 }
