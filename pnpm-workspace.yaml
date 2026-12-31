@@ -1,15 +1,13 @@
 packages:
   - 'apps/*'
   - 'packages/*'
-minimumReleaseAgeExclude:
-  - '@typescript-eslint/eslint-plugin@8.76.0'
-  - '@typescript-eslint/parser@8.76.0'
-  - '@typescript-eslint/project-service@8.76.0'
-  - '@typescript-eslint/scope-manager@8.76.0'
-  - '@typescript-eslint/tsconfig-utils@8.76.0'
-  - '@typescript-eslint/type-utils@8.76.0'
-  - '@typescript-eslint/types@8.76.0'
-  - '@typescript-eslint/typescript-estree@8.76.0'
-  - '@typescript-eslint/utils@8.76.0'
-  - '@typescript-eslint/visitor-keys@8.76.0'
-  - typescript-eslint@8.76.0
+
+# `eslint-config-next` officially supports ESLint 10, but three of the plugins it bundles still
+# declare an `eslint` peer range that ends at ESLint 9, and no newer release of them exists.
+# They are compatible with ESLint 10 at runtime, so each override below is the plugin's own
+# declared range widened only by `|| ^10.0.0`. Remove an entry once the plugin declares
+# ESLint 10 itself (pnpm warns about overrides that no longer match anything).
+overrides:
+  'eslint-plugin-import>eslint:peer': '^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9 || ^10.0.0'
+  'eslint-plugin-jsx-a11y>eslint:peer': '^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9 || ^10.0.0'
+  'eslint-plugin-react>eslint:peer': '^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7 || ^10.0.0'
