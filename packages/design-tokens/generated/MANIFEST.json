@@ -1,0 +1,91 @@
+{
+  "$version": 1,
+  "bundle": "@zoldoria/design",
+  "bundleVersion": "0.1.0",
+  "generatedAt": "2026-12-31T20:54:26.899Z",
+  "generatedBy": {
+    "script": "scripts/write-manifest.mjs",
+    "node": "v26.14.0"
+  },
+  "sourceTree": "6db8b3a6b9b652e5ea6ebd0e6f353756e174a993",
+  "sourceRevision": "2e929fd7a1f6e4eec7b63bfad0a745af792d2eeb",
+  "styleDictionary": "5.8.1",
+  "node": "v26.14.0",
+  "files": [
+    {
+      "path": "fonts.css",
+      "sha256": "9e7fbb2829159b8c6dc83af7d5ff4a0e1b1073ec10330c778031b49fc17eefc3",
+      "bytes": 2579
+    },
+    {
+      "path": "fonts/bricolage-grotesque-latin-opsz-normal.woff2",
+      "sha256": "cd93b1f9d747fb6ad4806f99747fe6b98cd3e161f28b390da2c4e6f3a7d5dfa1",
+      "bytes": 87312
+    },
+    {
+      "path": "fonts/hanken-grotesk-latin-wght-italic.woff2",
+      "sha256": "eb56a40afa7bd2066ecd485c94d7970bfdda2b3f65f68fddeec41dde6d9e9783",
+      "bytes": 36876
+    },
+    {
+      "path": "fonts/hanken-grotesk-latin-wght-normal.woff2",
+      "sha256": "d13336905b9d4300fcc457ec86a8d1ae52b64ee16fa9e208c6e81e061af51c85",
+      "bytes": 35724
+    },
+    {
+      "path": "fonts/jetbrains-mono-latin-wght-normal.woff2",
+      "sha256": "71994b58182d2fc513ba3b7b540a23e4c9b27f75012c14c330229ee7ad0f228a",
+      "bytes": 39540
+    },
+    {
+      "path": "fonts/licenses/bricolage-grotesque-LICENSE.txt",
+      "sha256": "4b5a7d8f37f5602621c8a8d7358a6a2e71317e6c231c661e15aef0275d3e07ba",
+      "bytes": 4403
+    },
+    {
+      "path": "fonts/licenses/hanken-grotesk-LICENSE.txt",
+      "sha256": "e02ccb89a86839b22feff7872ff5cc355cc0f58318d29eee20e2cf83a612f16d",
+      "bytes": 4402
+    },
+    {
+      "path": "fonts/licenses/jetbrains-mono-LICENSE.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "bytes": 4399
+    },
+    {
+      "path": "fonts/licenses/vazirmatn-LICENSE.txt",
+      "sha256": "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31",
+      "bytes": 4391
+    },
+    {
+      "path": "fonts/vazirmatn-arabic-wght-normal.woff2",
+      "sha256": "821f838a75ed3d645e1d0021794dcf0a0628d502bf21acbf5cc0b573eb3d9f1c",
+      "bytes": 44380
+    },
+    {
+      "path": "fonts/vazirmatn-latin-wght-normal.woff2",
+      "sha256": "454745aa779810cd493cb99e19194af870f71f04ba654062b03e2db97182340a",
+      "bytes": 35244
+    },
+    {
+      "path": "primitives.css",
+      "sha256": "207bd4818cb796a197996cc0348b4d5b44adf4f12f14f575468ca234e2ad9a54",
+      "bytes": 5669
+    },
+    {
+      "path": "tailwind.css",
+      "sha256": "49a1321f0da2440b1e145f77b1a1e88fb66682709cc8c7e3d053e2298d12b42f",
+      "bytes": 8050
+    },
+    {
+      "path": "tokens.css",
+      "sha256": "ce91b4bab439fcba0cd7ce311d2f5c5d7fce402a30ddb878d6b20063cc6d5978",
+      "bytes": 14769
+    },
+    {
+      "path": "tokens.json",
+      "sha256": "36519ae3cafc7b4b5988bf2bfd5c06fae74e638c9999156786b81db51fce0dd6",
+      "bytes": 12633
+    }
+  ]
+}

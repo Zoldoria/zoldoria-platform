@@ -1,0 +1,22 @@
+{
+  "name": "@zoldoria/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vendored copy of the generated Zoldoria design token bundle: CSS custom properties, Tailwind CSS v4 and shadcn/ui mappings, resolved JSON, fonts and licenses. Contains no token definitions and has no build step.",
+  "exports": {
+    "./package.json": "./package.json",
+    "./tokens.css": "./generated/tokens.css",
+    "./tailwind.css": "./generated/tailwind.css",
+    "./tokens.json": "./generated/tokens.json",
+    "./fonts.css": "./generated/fonts.css",
+    "./fonts/*": "./generated/fonts/*",
+    "./MANIFEST.json": "./generated/MANIFEST.json"
+  },
+  "files": [
+    "generated"
+  ],
+  "scripts": {
+    "sync": "node scripts/sync-tokens.mjs",
+    "test": "node scripts/verify-bundle.mjs"
+  }
+}
